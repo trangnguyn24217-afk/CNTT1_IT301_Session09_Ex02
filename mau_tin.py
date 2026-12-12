@@ -1,0 +1,27 @@
+"""Kiểm tra dấu ngoặc trong mẫu tin nhắn gửi khách hàng Tiki."""
+def matches(open_ch, close_ch):
+    return (open_ch, close_ch) in (("(", ")"), ("[", "]"), ("{", "}"))
+
+
+def is_balanced(template):
+    stack = []
+    for ch in template:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack:
+                return False
+            if not matches(stack.pop(), ch):
+                return False
+    return not stack
+
+
+templates = [
+    "Chào {ten}, đơn [{ma_don}] đã giao (dự kiến {ngay}).",
+    "Mã {ma_giam] giảm 10%",
+    "Đơn (dự kiến {ngay}",
+    "Hoàn tiền) cho đơn {ma_don}",
+    "Không có ngoặc",
+]
+for t in templates:
+    print("Hợp lệ" if is_balanced(t) else "Sai ngoặc", "|", t)
